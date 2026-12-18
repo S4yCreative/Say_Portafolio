@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sayma — Diseñadora Multimedia</title>
+
+  <!-- Google Fonts: Ms Madi, Anton y Noto Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Ms+Madi&family=Noto+Sans+Condensed:wght@700&family=Noto+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =====================================================================
+       VARIABLES Y RESET GENERAL
+       ===================================================================== */
+    :root {
+      --teal-dark: #1F434B;
+      --teal-mid: #2C545D;
+      --teal-hero-top: #5C8E8F;
+      --teal-hero-bottom: #264B53;
+      --teal-soft: #6C9D9C;
+      --teal-text-muted: #9FC4C3;
+      --coral-start: #E89476;
+      --coral-end: #D55E7B;
+      --white: #FFFFFF;
+      --off-white: #F4F8F8;
+      --gray-border: #C8D9D8;
+      --shadow-card: 0 10px 28px rgba(17, 41, 46, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Noto Sans', sans-serif;
+      color: var(--teal-dark);
+      background-color: var(--teal-hero-bottom);
+    }
+
+    body {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .font-anton {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .font-script {
+      font-family: 'Ms Madi', cursive;
+      font-weight: 400;
+    }
+
+    /* Botón degradado coral / rosa */
+    .btn-coral {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 38px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--coral-start) 0%, var(--coral-end) 100%);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(213, 94, 123, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-coral:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(213, 94, 123, 0.48);
+    }
+
+    /* Capas de texto gigante en contorno con efecto parallax */
+    .parallax-outline {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(5.5rem, 22vw, 18rem);
+      line-height: 0.85;
+      text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.24);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* =====================================================================
+       1. NAVBAR & HERO
+       ===================================================================== */
+    .hero {
+      position: relative;
+      height: auto;
+      min-height: 600px;
+      background: linear-gradient(180deg, var(--teal-hero-top) 0%, #3E6C73 55%, var(--teal-hero-bottom) 100%);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 36px;
+      position: relative;
+      z-index: 10;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .brand-logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--white);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.92);
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--coral-start);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: end;
+      gap: 32px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 24px 0;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      min-height: 440px;
+      align-self: end;
+    }
+
+    /* Arco con gradiente detrás del avatar (mismo gradiente de Avatar.svg) */
+    .avatar-arch {
+      position: absolute;
+      bottom: 0;
+      width: min(92%, 440px);
+      height: 410px;
+      border-radius: 260px 260px 0 0;
+      background: linear-gradient(125deg, #56858B 0%, #8A8A86 48%, #D98975 100%);
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .avatar-img {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 460px);
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.22));
+      will-change: transform;
+    }
+
+    .hero-content {
+      align-self: center;
+      padding-top: 8px;
+      padding-bottom: 36px;
+      text-align: center;
+    }
+
+    .hero-hello {
+      font-family: 'Ms Madi', cursive;
+      font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+      line-height: 0.9;
+      color: var(--white);
+      margin-bottom: 2px;
+      display: block;
+      text-align: center;
+      transform: none;
+    }
+
+    .hero-name {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(4.2rem, 9.5vw, 7.2rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-role {
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-weight: 400;
+      color: #A7CCCC;
+      margin: 10px 0 30px;
+    }
+
+    /* =====================================================================
+       2. SOBRE MÍ + FRASE
+       ===================================================================== */
+    .about-section {
+      position: relative;
+      background-color: var(--teal-soft);
+      color: var(--white);
+      padding: 110px 0 115px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .section-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.6rem, 5.5vw, 4rem);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 24px;
+    }
+
+    /* Animación editorial sutil para títulos principales al hacer scroll */
+    .reveal-title {
+      opacity: 0;
+      transform: translate3d(-18px, 34px, 0) scale(0.985);
+      filter: blur(4px);
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        letter-spacing 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity, filter;
+    }
+
+    .reveal-title.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+    }
+
+    .reveal-title.delay-1 {
+      transition-delay: 0.14s;
+    }
+
+    /* Entrada escalonada para el título del Hero */
+    .hero-hello.reveal-title {
+      transition-delay: 0.05s;
+    }
+
+    .hero-name.reveal-title {
+      transition-delay: 0.18s;
+    }
+
+    .about-text {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      line-height: 1.65;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .quote-banner {
+      background-color: var(--teal-mid);
+      padding: 46px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .quote-inner {
+      position: relative;
+      display: inline-block;
+      max-width: 820px;
+      padding: 12px 24px;
+    }
+
+    .quote-text {
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.15rem, 2.4vw, 1.65rem);
+      color: #B4D4D3;
+      position: relative;
+      z-index: 2;
+    }
+
+    .quote-mark {
+      position: absolute;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(8rem, 15vw, 12.5rem);
+      color: rgba(255, 255, 255, 0.11);
+      line-height: 0.72;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      top: 52%;
+      transform: translateY(-42%);
+    }
+
+    .quote-mark.left { left: -12px; }
+    .quote-mark.right { right: -12px; }
+
+    /* =====================================================================
+       3. EXPERIENCIA (ACORDEÓN ESTILO DROPDOWN)
+       ===================================================================== */
+    .exp-section {
+      background-color: var(--white);
+      padding: 88px 0 72px;
+      text-align: center;
+    }
+
+    .exp-section .section-title {
+      color: var(--teal-dark);
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .exp-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .exp-card {
+      background: transparent;
+      border-radius: 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .exp-header {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 150px 1fr 56px;
+      align-items: center;
+      background: var(--white);
+      border: 1.5px solid #9BB7B7;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(17, 41, 46, 0.06);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .exp-header:hover {
+      border-color: #72A6A6;
+      box-shadow: 0 8px 22px rgba(17, 41, 46, 0.1);
+    }
+
+    .exp-years {
+      background-color: #346773;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.15;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Cambio de color al desplegar */
+    .exp-card.open .exp-years {
+      background-color: var(--white);
+      color: #72A6A6;
+    }
+
+    .exp-info {
+      padding: 20px 26px;
+    }
+
+    .exp-company {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: #1F434B;
+      margin-bottom: 4px;
+    }
+
+    .exp-tags {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: #548B8A;
+    }
+
+    .exp-chevron {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1F434B;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .exp-card.open .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Panel dropdown animado tipo video de referencia */
+    .exp-body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-8px);
+      transition:
+        max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.32s ease,
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .exp-card.open .exp-body {
+      max-height: 520px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .exp-body-inner {
+      margin-top: 12px;
+      background: var(--white);
+      border: 1.5px solid #D3E1E1;
+      border-radius: 14px;
+      padding: 24px 30px;
+      text-align: left;
+      color: #6B7878;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      box-shadow: 0 12px 28px rgba(17, 41, 46, 0.08);
+    }
+
+    .exp-body-inner ul {
+      margin: 10px 0 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exp-body-inner li::marker {
+      color: #72A6A6;
+    }
+
+    /* =====================================================================
+       LOOP DE ÍCONOS (SIN GRADIENTE LATERAL)
+       ===================================================================== */
+    .icons-strip {
+      background-color: var(--white);
+      border-top: 1px solid #E3ECEC;
+      border-bottom: 1px solid #E3ECEC;
+      padding: 28px 0;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .icons-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: iconsLoop 38s linear infinite;
+    }
+
+    .icons-strip:hover .icons-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .icons-group {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      padding-right: 56px;
+      flex-shrink: 0;
+    }
+
+    .icons-group svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    @keyframes iconsLoop {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    /* =====================================================================
+       4. COLABORACIONES
+       ===================================================================== */
+    .collab-section {
+      background-color: #2A4F57;
+      color: var(--white);
+      padding: 86px 0 96px;
+      text-align: center;
+    }
+
+    .collab-section .section-title {
+      color: var(--white);
+      margin-bottom: 44px;
+    }
+
+    .logos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .logo-pill {
+      height: 112px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 28px;
+      background: rgba(255, 255, 255, 0.03);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .logo-pill:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .logo-pill img {
+      max-width: 100%;
+      max-height: 62px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* =====================================================================
+       5. PORTAFOLIO (ACORDEÓN CON LAYOUTS DESPLEGABLES)
+       ===================================================================== */
+    .portfolio-section {
+      position: relative;
+      background-color: #346773;
+      color: var(--white);
+      padding: 100px 0 110px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .portfolio-section .section-title {
+      color: var(--white);
+      margin-bottom: 44px;
+    }
+
+    .port-list {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .port-item {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(17, 41, 46, 0.16);
+    }
+
+    .port-trigger {
+      width: 100%;
+      background: var(--white);
+      border: none;
+      border-bottom: 1.5px solid #D5E2E2;
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: var(--teal-dark);
+      text-align: left;
+      transition: background 0.2s ease;
+    }
+
+    .port-trigger:hover {
+      background: #F6FAFA;
+    }
+
+    .port-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .port-left svg,
+    .port-left img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .port-title {
+      font-family: 'Noto Sans Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .port-plus {
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .port-item.open .port-plus {
+      transform: rotate(45deg);
+    }
+
+    .port-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--white);
+      text-align: left;
+    }
+
+    .port-item.open .port-content {
+      max-height: 920px;
+    }
+
+    .port-content-inner {
+      padding: 16px 18px 18px;
+      background: var(--white);
+    }
+
+    .port-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .port-grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    .port-grid.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .port-grid.two-col-wide-left {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .port-grid.photo-layout {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(2, 1fr);
+    }
+
+    .port-grid.photo-layout .port-slot-tall {
+      grid-row: span 2;
+      min-height: 454px;
+    }
+
+    .port-slot {
+      background: #E8E8E8;
+      border-radius: 10px;
+      min-height: 360px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .port-grid.single .port-slot {
+      aspect-ratio: 16 / 9;
+      min-height: 460px;
+    }
+
+    .port-slot video,
+    .port-slot iframe,
+    .port-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+      display: block;
+    }
+
+    /* Contenedor de videos UI/UX en loop secuencial */
+    .uiux-video-loop {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #141926;
+      overflow: hidden;
+    }
+
+    .uiux-video-loop video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+
+    .uiux-video-loop video.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .port-grid.photo-layout .port-slot:not(.port-slot-tall) {
+      min-height: 220px;
+    }
+
+    /* Galería infinita dentro de los contenedores de Fotografía */
+    .photo-marquee {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+    }
+
+    .photo-marquee-track {
+      display: flex;
+      width: max-content;
+      height: 100%;
+      animation: photoLoopLeft 28s linear infinite;
+    }
+
+    .photo-marquee-track.reverse {
+      animation: photoLoopRight 32s linear infinite;
+    }
+
+    .photo-marquee:hover .photo-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .photo-marquee-group {
+      display: flex;
+      height: 100%;
+      flex-shrink: 0;
+    }
+
+    .photo-marquee-group img {
+      width: 100%;
+      min-width: 340px;
+      height: 100%;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .port-slot-tall .photo-marquee-group img {
+      min-width: 420px;
+    }
+
+    @keyframes photoLoopLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes photoLoopRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    @media (max-width: 640px) {
+      .port-grid.two-col,
+      .port-grid.two-col-wide-left,
+      .port-grid.photo-layout {
+        grid-template-columns: 1fr;
+      }
+      .port-grid.single .port-slot {
+        min-height: 220px;
+      }
+      .port-grid.photo-layout .port-slot-tall {
+        grid-row: span 1;
+        min-height: 280px;
+      }
+    }
+
+    /* =====================================================================
+       6. FORMACIÓN, HERRAMIENTAS Y CURSOS
+       ===================================================================== */
+    .edu-section {
+      position: relative;
+      background-color: var(--teal-soft);
+      color: var(--white);
+      padding: 100px 0 60px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .degree-box {
+      max-width: 680px;
+      margin: 24px auto 64px;
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      border-radius: 14px;
+      padding: 28px 34px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .degree-label {
+      font-family: 'Anton', sans-serif;
+      color: var(--teal-dark);
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .degree-title {
+      font-weight: 800;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .degree-school {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Herramientas */
+    .tools-band {
+      background: linear-gradient(90deg, #639696 0%, #3E6C73 48%, #244850 100%);
+      padding: 58px 24px;
+      margin-bottom: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .tools-heading {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .tools-grid {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+      justify-content: center;
+      justify-items: center;
+      align-items: center;
+    }
+
+    .tool-badge {
+      width: 100%;
+      aspect-ratio: 1;
+      border: 1.8px solid rgba(255, 255, 255, 0.9);
+      border-radius: 4px 16px 4px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      min-width: 0;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .tool-badge:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .tool-badge.has-svg {
+      border: none;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .tool-badge.has-svg:hover {
+      background: transparent;
+    }
+
+    .tool-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Cursos */
+    .courses-heading {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+
+    .courses-grid {
+      max-width: 980px;
+      margin: 0 auto 48px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .course-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 28px 26px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .course-cell:nth-child(odd) {
+      border-right: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .course-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 3.1rem;
+      line-height: 0.9;
+      color: rgba(31, 67, 75, 0.42);
+      flex-shrink: 0;
+    }
+
+    .course-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      margin-bottom: 4px;
+    }
+
+    .course-mentor {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    /* =====================================================================
+       7. CONTACTO & FOOTER
+       ===================================================================== */
+    .contact-wrapper {
+      background-color: var(--teal-soft);
+      padding-top: 16px;
+    }
+
+    .contact-card {
+      background: var(--white);
+      color: var(--teal-dark);
+      border-radius: 56px 56px 0 0;
+      padding: 84px 24px 66px;
+      text-align: center;
+    }
+
+    .contact-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .contact-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .contact-sub {
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #4D8887;
+      max-width: 440px;
+      margin: 0 auto 38px;
+      line-height: 1.45;
+    }
+
+    .contact-label {
+      font-size: 0.95rem;
+      color: #889696;
+      margin-bottom: 6px;
+    }
+
+    .contact-email {
+      display: block;
+      font-weight: 800;
+      font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+      color: #367E7D;
+      margin-bottom: 24px;
+    }
+
+    .footer-bar {
+      background: var(--white);
+      border-top: 1px solid var(--gray-border);
+      padding: 20px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-brand {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.35rem;
+      color: var(--teal-dark);
+      letter-spacing: 0.05em;
+    }
+
+    .scroll-top-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--teal-dark);
+      color: var(--white);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .scroll-top-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* =====================================================================
+       RESPONSIVE
+       ===================================================================== */
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 24px;
+      }
+      .hero-content {
+        order: -1;
+        padding-bottom: 12px;
+      }
+      .logos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tools-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 340px;
+      }
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+      .course-cell:nth-child(odd) {
+        border-right: none;
+      }
+      .exp-header {
+        grid-template-columns: 105px 1fr 38px;
+      }
+      .exp-body-inner {
+        padding: 16px 20px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .navbar {
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 20px;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 14px;
+      }
+      .logos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       1. HERO + NAVBAR
+       =================================================================== -->
+  <header id="inicio" class="hero">
+    <nav class="navbar">
+      <a href="#inicio" class="brand-logo">✦ SAYMA</a>
+      <ul class="nav-links">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#colaboraciones">Colaboraciones</a></li>
+        <li><a href="#portafolio">Portafolio</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-grid">
+      <div class="hero-visual">
+        <!-- Arco con el gradiente de Avatar.svg -->
+        <div class="avatar-arch" data-parallax="0.16"></div>
+        <!-- Avatar ilustrado frontal (coloca tu URL pública o archivo local) -->
+        <img
+          src="Avatar_Character_Frente_Ilustrado.png"
+          alt="Sayma — Diseñadora Multimedia"
+          class="avatar-img"
+          data-parallax="-0.08"
+        />
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-hello reveal-title">Hola, soy</span>
+        <h1 class="hero-name reveal-title">SAYMA</h1>
+        <p class="hero-role">Diseñadora Multimedia</p>
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=saymarani.romero@gmail.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-coral"
+        >Contáctame</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       2. SOBRE MÍ + FRASE
+       =================================================================== -->
+  <section id="sobre-mi" class="about-section">
+    <div class="parallax-outline" style="top: 10%;" data-parallax="0.16">SOBRE MÍ</div>
+    <div class="container">
+      <h2 class="section-title reveal-title">Sobre mí</h2>
+      <p class="about-text">
+        Con más de 12 años de experiencia transformando ideas en contenido visual para pequeñas y grandes corporaciones. Con la misión de crear experiencias significativas que hagan destacar tu marca.
+      </p>
+    </div>
+  </section>
+
+  <div class="quote-banner">
+    <div class="quote-inner">
+      <span class="quote-mark left" aria-hidden="true">&ldquo;</span>
+      <p class="quote-text">Amo crear contenido que destaque &amp; conecte con más de un sentido</p>
+      <span class="quote-mark right" aria-hidden="true">&rdquo;</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       3. EXPERIENCIA (DROPDOWN)
+       =================================================================== -->
+  <section id="experiencia" class="exp-section">
+    <div class="container">
+      <h2 class="section-title reveal-title">Experiencia</h2>
+
+      <div class="exp-list">
+        <!-- 2016 - 2026: Samsung Research Tijuana (SRT) -->
+        <div class="exp-card">
+          <button class="exp-header" type="button" aria-expanded="false">
+            <div class="exp-years">
+              <span>2016</span>
+              <span>2026</span>
+            </div>
+            <div class="exp-info">
+              <div class="exp-company">Samsung Research Tijuana (SRT)</div>
+              <div class="exp-tags">Motion Graphics/ Video &amp; Audio/ Foto/ Ilustración/ UI/UX/ 3D</div>
+            </div>
+            <div class="exp-chevron">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </button>
+          <div class="exp-body">
+            <div class="exp-body-inner">
+              <p>9 años desarrollando variedad de roles, entre ellos:</p>
+              <ul>
+                <li>Líder de proyectos por 5 años, obteniendo reconocimiento por &ldquo;Best Technical Support&rdquo; por liderazgo e impacto operacional.</li>
+                <li>Diseño de contenido interno y colaboraciones B2B.</li>
+                <li>Colaboración en producción de videos y photoshoots para contenidos y demos que se presentaban en eventos internacionales como el ISE.</li>
+                <li>Creación de videos de entrenamiento, POC&rsquo;s, demos o tutoriales utilizados en América, Europa y Asia.</li>
+                <li>Soporte en creación de diseños para un CMS y adaptación de contenidos para clientes como Starbucks, Wendy&rsquo;s, Chick-fil-A.</li>
+                <li>Desarrollo de test de usabilidad para analizar un CMS de Samsung.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2013 - 2016: Indigo+Marketing -->
+        <div class="exp-card">
+          <button class="exp-header" type="button" aria-expanded="false">
+            <div class="exp-years">
+              <span>2013</span>
+              <span>2016</span>
+            </div>
+            <div class="exp-info">
+              <div class="exp-company">Indigo+Marketing</div>
+              <div class="exp-tags">Branding/ Motion / Video &amp; Audio/ Foto/ Creación de contenido / Web</div>
+            </div>
+            <div class="exp-chevron">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </button>
+          <div class="exp-body">
+            <div class="exp-body-inner">
+              <p>Especialista en diseño multimedia en agencia de marketing en la que estuve a cargo del desarrollo y monitoreo de varios proyectos. Creando contenido que ayudara a posicionar mejor a las marcas con las que colaboré.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2012 - 2013: Altavoz Comunicaciones -->
+        <div class="exp-card">
+          <button class="exp-header" type="button" aria-expanded="false">
+            <div class="exp-years">
+              <span>2012</span>
+              <span>2013</span>
+            </div>
+            <div class="exp-info">
+              <div class="exp-company">Altavoz Comunicaciones</div>
+              <div class="exp-tags">Infografías/ Video &amp; Audio/ Foto/ Branding</div>
+            </div>
+            <div class="exp-chevron">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </button>
+          <div class="exp-body">
+            <div class="exp-body-inner">
+              <p>Diseñadora junior en la que colaboré en el desarrollo de diversos proyectos multimedia, así como aplicaciones de imagen corporativa para diversos clientes. Además de participar en el pabellón Interactivo de Ciencia y Tecnología: &ldquo;Conecta la ciencia&rdquo; en Tijuana Innovadora (2012).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra de íconos en loop infinito -->
+  <div class="icons-strip" aria-label="Disciplinas multimedia">
+    <div class="icons-marquee-track">
+      <!-- Grupo 1: Orden exacto de IconsLoop_Start-04.png -->
+      <div class="icons-group">
+        <!-- 1. UI/UX Browser -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="48" height="40" rx="8" fill="#FFFFFF" stroke="#254C56" stroke-width="3.2"/>
+          <path d="M8 20C8 15.5817 11.5817 12 16 12H48C52.4183 12 56 15.5817 56 20V23H8V20Z" fill="#9ED8D6" stroke="#254C56" stroke-width="3.2"/>
+          <circle cx="16" cy="17.5" r="2" fill="#254C56"/>
+          <circle cx="22.5" cy="17.5" r="2" fill="#254C56"/>
+          <rect x="17" y="29" width="30" height="12" rx="2" fill="#9ED8D6" stroke="#254C56" stroke-width="2.5"/>
+          <line x1="17" y1="29" x2="47" y2="41" stroke="#254C56" stroke-width="2.2"/>
+          <line x1="47" y1="29" x2="17" y2="41" stroke="#254C56" stroke-width="2.2"/>
+          <line x1="18" y1="46.5" x2="46" y2="46.5" stroke="#254C56" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <!-- 2. Video & Edición -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="30" height="30" rx="7" transform="rotate(-10 10 14)" fill="#FFFFFF" stroke="#254C56" stroke-width="3.2"/>
+          <rect x="20" y="20" width="32" height="32" rx="8" fill="#9ED8D6" stroke="#254C56" stroke-width="3.2"/>
+          <path d="M32 29L43 36L32 43V29Z" fill="#FFFFFF" stroke="#254C56" stroke-width="2.8" stroke-linejoin="round"/>
+        </svg>
+        <!-- 3. Imagen & Fotografía / Favorito -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 16H18C13.5817 16 10 19.5817 10 24V44C10 48.4183 13.5817 52 18 52H42C46.4183 52 50 48.4183 50 44V34" fill="#FFFFFF" stroke="#254C56" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M12 46L23 33L33 44L39 37L48 47C46.5 50 44 52 40 52H18C14.5 52 12.5 49.5 12 46Z" fill="#9ED8D6" stroke="#254C56" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M46 14C43.5 14 42 15.8 42 17.5C42 21.5 48 25 48 25C48 25 54 21.5 54 17.5C54 15.8 52.5 14 50 14C48.8 14 48 14.8 48 14.8C48 14.8 47.2 14 46 14Z" fill="#9ED8D6" stroke="#254C56" stroke-width="2.6" stroke-linejoin="round"/>
+        </svg>
+        <!-- 4. Motion Graphics / Curva Bezier -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="14" width="52" height="36" rx="9" fill="#FFFFFF" stroke="#254C56" stroke-width="3.2"/>
+          <path d="M16 24C28 24 28 40 40 40" stroke="#7E9B9D" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="12" y1="24" x2="26" y2="24" stroke="#9ED8D6" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="36" y1="40" x2="50" y2="40" stroke="#9ED8D6" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="19" cy="24" r="2.2" fill="#254C56"/>
+          <circle cx="43" cy="40" r="2.2" fill="#254C56"/>
+          <circle cx="38" cy="31" r="6" fill="#254C56"/>
+          <path d="M31 21C34 21 36 22 38 23.5" stroke="#9ED8D6" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <!-- 5. Ilustración / Pluma -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 18L44 30L34 40L22 48L18 18Z" fill="#9ED8D6" stroke="#254C56" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="30" cy="30" r="3" fill="#254C56"/>
+          <line x1="18" y1="18" x2="28" y2="28" stroke="#254C56" stroke-width="2.6"/>
+          <rect x="36" y="34" width="12" height="10" rx="2" transform="rotate(45 36 34)" fill="#254C56"/>
+        </svg>
+        <!-- 6. Audio / Onda Sonora -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 32H14C16 26 20 26 22 32C24 22 28 16 32 16C36 16 38 48 42 48C46 48 48 22 52 22C54 22 55 29 56 32H60" fill="#9ED8D6" stroke="#254C56" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- 7. Fotografía / Cámara -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 24C12 20.6863 14.6863 18 18 18H22L25 14H39L42 18H46C49.3137 18 52 20.6863 52 24V44C52 47.3137 49.3137 50 46 50H18C14.6863 50 12 47.3137 12 44V24Z" fill="#9ED8D6" stroke="#254C56" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="32" cy="34" r="9.5" fill="#FFFFFF" stroke="#254C56" stroke-width="3.2"/>
+          <path d="M47 16L49 20L53 22L49 24L47 28L45 24L41 22L45 20L47 16Z" fill="#254C56"/>
+        </svg>
+        <!-- 8. Música / Sonido -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 39V16L42 20V25L32 21" stroke="#254C56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="27" cy="40" rx="6" ry="4.5" transform="rotate(-20 27 40)" fill="#9ED8D6" stroke="#254C56" stroke-width="3"/>
+          <path d="M18 22C13 27 13 39 18 44" stroke="#254C56" stroke-width="3" stroke-linecap="round"/>
+          <path d="M12 17C5 25 5 41 12 49" stroke="#254C56" stroke-width="3" stroke-linecap="round"/>
+          <path d="M46 22C51 27 51 39 46 44" stroke="#254C56" stroke-width="3" stroke-linecap="round"/>
+          <path d="M52 17C59 25 59 41 52 49" stroke="#254C56" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Grupo 2: Duplicado para loop continuo sin cortes -->
+      <div class="icons-group" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="48" height="40" rx="8" fill="#FFFFFF" stroke="#254C56" stroke-width="3.2"/>
+          <path d="M8 20C8 15.5817 11.5817 12 16 12H48C52.4183 12 56 15.5817 56 20V23H8V20Z" fill="#9ED8D6" stroke="#254C56" stroke-width="3.2"/>
+          <circle cx="16" cy="17.5" r="2" fill="#254C56"/>
+          <circle cx="22.5" cy="17.5" r="2" fill="#254C56"/>
+          <rect x="17" y="29" width="30" height="12" rx="2" fill="#9ED8D6" stroke="#254C56" stroke-width="2.5"/>
+          <line x1="17" y1="29" x2="47" y2="41" stroke="#254C56" stroke-width="2.2"/>
+          <line x1="47" y1="29" x2="17" y2="41" stroke="#254C56" stroke-width="2.2"/>
+          <line x1="18" y1="46.5" x2="46" y2="46.5" stroke="#254C56" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="30" height="30" rx="7" transform="rotate(-10 10 14)" fill="#FFFFFF" stroke="#254C56" stroke-width="3.2"/>
+          <rect x="20" y="20" width="32" height="32" rx="8" fill="#9ED8D6" stroke="#254C56" stroke-width="3.2"/>
+          <path d="M32 29L43 36L32 43V29Z" fill="#FFFFFF" stroke="#254C56" stroke-width="2.8" stroke-linejoin="round"/>
+        </svg>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 16H18C13.5817 16 10 19.5817 10 24V44C10 48.4183 13.5817 52 18 52H42C46.4183 52 50 48.4183 50 44V34" fill="#FFFFFF" stroke="#254C56" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M12 46L23 33L33 44L39 37L48 47C46.5 50 44 52 40 52H18C14.5 52 12.5 49.5 12 46Z" fill="#9ED8D6" stroke="#254C56" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M46 14C43.5 14 42 15.8 42 17.5C42 21.5 48 25 48 25C48 25 54 21.5 54 17.5C54 15.8 52.5 14 50 14C48.8 14 48 14.8 48 14.8C48 14.8 47.2 14 46 14Z" fill="#9ED8D6" stroke="#254C56" stroke-width="2.6" stroke-linejoin="round"/>
+        </svg>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="14" width="52" height="36" rx="9" fill="#FFFFFF" stroke="#254C56" stroke-width="3.2"/>
+          <path d="M16 24C28 24 28 40 40 40" stroke="#7E9B9D" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="12" y1="24" x2="26" y2="24" stroke="#9ED8D6" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="36" y1="40" x2="50" y2="40" stroke="#9ED8D6" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="19" cy="24" r="2.2" fill="#254C56"/>
+          <circle cx="43" cy="40" r="2.2" fill="#254C56"/>
+          <circle cx="38" cy="31" r="6" fill="#254C56"/>
+          <path d="M31 21C34 21 36 22 38 23.5" stroke="#9ED8D6" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 18L44 30L34 40L22 48L18 18Z" fill="#9ED8D6" stroke="#254C56" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="30" cy="30" r="3" fill="#254C56"/>
+          <line x1="18" y1="18" x2="28" y2="28" stroke="#254C56" stroke-width="2.6"/>
+          <rect x="36" y="34" width="12" height="10" rx="2" transform="rotate(45 36 34)" fill="#254C56"/>
+        </svg>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 32H14C16 26 20 26 22 32C24 22 28 16 32 16C36 16 38 48 42 48C46 48 48 22 52 22C54 22 55 29 56 32H60" fill="#9ED8D6" stroke="#254C56" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 24C12 20.6863 14.6863 18 18 18H22L25 14H39L42 18H46C49.3137 18 52 20.6863 52 24V44C52 47.3137 49.3137 50 46 50H18C14.6863 50 12 47.3137 12 44V24Z" fill="#9ED8D6" stroke="#254C56" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="32" cy="34" r="9.5" fill="#FFFFFF" stroke="#254C56" stroke-width="3.2"/>
+          <path d="M47 16L49 20L53 22L49 24L47 28L45 24L41 22L45 20L47 16Z" fill="#254C56"/>
+        </svg>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 39V16L42 20V25L32 21" stroke="#254C56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="27" cy="40" rx="6" ry="4.5" transform="rotate(-20 27 40)" fill="#9ED8D6" stroke="#254C56" stroke-width="3"/>
+          <path d="M18 22C13 27 13 39 18 44" stroke="#254C56" stroke-width="3" stroke-linecap="round"/>
+          <path d="M12 17C5 25 5 41 12 49" stroke="#254C56" stroke-width="3" stroke-linecap="round"/>
+          <path d="M46 22C51 27 51 39 46 44" stroke="#254C56" stroke-width="3" stroke-linecap="round"/>
+          <path d="M52 17C59 25 59 41 52 49" stroke="#254C56" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       4. COLABORACIONES
+       =================================================================== -->
+  <section id="colaboraciones" class="collab-section">
+    <div class="container">
+      <h2 class="section-title reveal-title">Colaboraciones</h2>
+
+      <div class="logos-grid">
+        <div class="logo-pill">
+          <img src="Logo_Colab1.svg" alt="VXT" loading="lazy" />
+        </div>
+        <div class="logo-pill">
+          <img src="Logo_Colab2.svg" alt="MD Vinos" loading="lazy" />
+        </div>
+        <div class="logo-pill">
+          <img src="Logo_Colab3.svg" alt="Starbucks" loading="lazy" />
+        </div>
+        <div class="logo-pill">
+          <img src="Logo_Colab4.svg" alt="Gymboree Juego y Música" loading="lazy" />
+        </div>
+        <div class="logo-pill">
+          <img src="Logo_Colab5.svg" alt="Wendy's" loading="lazy" />
+        </div>
+        <div class="logo-pill">
+          <img src="Logo_Colab6.svg" alt="Chick-fil-A" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       5. PORTAFOLIO (ACORDEÓN DESPLEGABLE)
+       =================================================================== -->
+  <section id="portafolio" class="portfolio-section">
+    <div class="parallax-outline" style="top: 8%;" data-parallax="0.16">PORTAFOLIO</div>
+    <div class="container">
+      <h2 class="section-title reveal-title">Portafolio</h2>
+
+      <div class="port-list">
+        <!-- 1. Motion Graphics y Edición de Video -->
+        <div class="port-item">
+          <button class="port-trigger" type="button" aria-expanded="false">
+            <span class="port-left">
+              <img src="Icon1.svg" alt="Motion Graphics y Edición de Video" />
+              <span class="port-title">Motion Graphics y Edición de Video</span>
+            </span>
+            <span class="port-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="port-content">
+            <div class="port-content-inner">
+              <div class="port-grid single">
+                <div class="port-slot">
+                  <video
+                    src="Demo_Motion_Final.mp4"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    aria-label="Demo Reel Motion Graphics y Edición de Video"
+                  ></video>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Creación y Edición de Audio -->
+        <div class="port-item">
+          <button class="port-trigger" type="button" aria-expanded="false">
+            <span class="port-left">
+              <img src="Icon2.svg" alt="Creación y Edición de Audio" />
+              <span class="port-title">Creación y Edición de Audio</span>
+            </span>
+            <span class="port-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="port-content">
+            <div class="port-content-inner">
+              <div class="port-grid single">
+                <div class="port-slot">
+                  <video
+                    src="Demo_Audio_Final_1.mp4"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    aria-label="Demo Creación y Edición de Audio"
+                  ></video>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Ilustración -->
+        <div class="port-item">
+          <button class="port-trigger" type="button" aria-expanded="false">
+            <span class="port-left">
+              <img src="Icon4.svg" alt="Ilustración" />
+              <span class="port-title">Ilustración</span>
+            </span>
+            <span class="port-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="port-content">
+            <div class="port-content-inner">
+              <div class="port-grid two-col">
+                <div class="port-slot">
+                  <video
+                    src="Illustrations_L.mp4"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    aria-label="Galería de ilustraciones izquierda"
+                  ></video>
+                </div>
+                <div class="port-slot">
+                  <video
+                    src="Illustrations_R.mp4"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    aria-label="Galería de ilustraciones derecha"
+                  ></video>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Fotografía -->
+        <div class="port-item">
+          <button class="port-trigger" type="button" aria-expanded="false">
+            <span class="port-left">
+              <img src="Icon5.svg" alt="Fotografía" />
+              <span class="port-title">Fotografía</span>
+            </span>
+            <span class="port-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="port-content">
+            <div class="port-content-inner">
+              <div class="port-grid photo-layout">
+                <!-- Contenedor superior izquierdo (Video en loop infinito, sin audio) -->
+                <div class="port-slot">
+                  <video
+                    src="fotografia_loop.mp4"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    aria-label="Video galería de fotografía"
+                  ></video>
+                </div>
+
+                <!-- Contenedor derecho alto (Galería infinita) -->
+                <div class="port-slot port-slot-tall">
+                  <div class="photo-marquee" aria-label="Galería fotográfica principal">
+                    <div class="photo-marquee-track">
+                      <div class="photo-marquee-group">
+                        <img src="DSC_0015.jpg" alt="Fotografía templo DSC_0015" loading="lazy" />
+                        <img src="DSC_0021.jpg" alt="Fotografía puerta tradicional DSC_0021" loading="lazy" />
+                        <img src="DSC_0508.jpg" alt="Fotografía detalle techo DSC_0508" loading="lazy" />
+                        <img src="DSC_0829.jpg" alt="Fotografía patio tradicional DSC_0829" loading="lazy" />
+                        <img src="DSC_0704.JPG" alt="Fotografía fuente DSC_0704" loading="lazy" />
+                        <img src="DSC_0754.JPG" alt="Fotografía arquitectura dorada DSC_0754" loading="lazy" />
+                      </div>
+                      <div class="photo-marquee-group" aria-hidden="true">
+                        <img src="DSC_0015.jpg" alt="" loading="lazy" />
+                        <img src="DSC_0021.jpg" alt="" loading="lazy" />
+                        <img src="DSC_0508.jpg" alt="" loading="lazy" />
+                        <img src="DSC_0829.jpg" alt="" loading="lazy" />
+                        <img src="DSC_0704.JPG" alt="" loading="lazy" />
+                        <img src="DSC_0754.JPG" alt="" loading="lazy" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Contenedor inferior izquierdo (Galería infinita en dirección opuesta) -->
+                <div class="port-slot">
+                  <div class="photo-marquee" aria-label="Galería fotográfica secundaria">
+                    <div class="photo-marquee-track reverse">
+                      <div class="photo-marquee-group">
+                        <img src="DSC_0015.jpg" alt="Fotografía templo DSC_0015" loading="lazy" />
+                        <img src="DSC_0021.jpg" alt="Fotografía puerta tradicional DSC_0021" loading="lazy" />
+                        <img src="DSC_0508.jpg" alt="Fotografía detalle techo DSC_0508" loading="lazy" />
+                        <img src="DSC_0829.jpg" alt="Fotografía patio tradicional DSC_0829" loading="lazy" />
+                        <img src="DSC_0704.JPG" alt="Fotografía fuente DSC_0704" loading="lazy" />
+                        <img src="DSC_0754.JPG" alt="Fotografía arquitectura dorada DSC_0754" loading="lazy" />
+                      </div>
+                      <div class="photo-marquee-group" aria-hidden="true">
+                        <img src="DSC_0015.jpg" alt="" loading="lazy" />
+                        <img src="DSC_0021.jpg" alt="" loading="lazy" />
+                        <img src="DSC_0508.jpg" alt="" loading="lazy" />
+                        <img src="DSC_0829.jpg" alt="" loading="lazy" />
+                        <img src="DSC_0704.JPG" alt="" loading="lazy" />
+                        <img src="DSC_0754.JPG" alt="" loading="lazy" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. UI/UX -->
+        <div class="port-item">
+          <button class="port-trigger" type="button" aria-expanded="false">
+            <span class="port-left">
+              <img src="Icon6.svg" alt="UI/UX" />
+              <span class="port-title">UI/UX</span>
+            </span>
+            <span class="port-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="port-content">
+            <div class="port-content-inner">
+              <div class="port-grid two-col-wide-left">
+                <div class="port-slot">
+                  <img
+                    src="Gemini_Generated_Gif (1).gif"
+                    alt="Animación UI/UX"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="port-slot">
+                  <div class="uiux-video-loop" id="uiuxVideoLoop" aria-label="Videos UI/UX en loop">
+                    <video
+                      src="ui_ux_1.mp4"
+                      muted
+                      playsinline
+                      preload="metadata"
+                      class="active"
+                      aria-label="Proyecto UI/UX Finance"
+                    ></video>
+                    <video
+                      src="ui_ux_2.mp4"
+                      muted
+                      playsinline
+                      preload="metadata"
+                      aria-label="Proyecto UI/UX Workplace"
+                    ></video>
+                    <video
+                      src="ui_ux_3.mp4"
+                      muted
+                      playsinline
+                      preload="metadata"
+                      aria-label="Proyecto UI/UX Fashion"
+                    ></video>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       6. FORMACIÓN, HERRAMIENTAS Y CURSOS
+       =================================================================== -->
+  <section id="formacion" class="edu-section">
+    <div class="parallax-outline" style="top: 4%;" data-parallax="0.16">FORMACIÓN</div>
+    <div class="container">
+      <h2 class="section-title reveal-title">Formación</h2>
+
+      <div class="degree-box">
+        <div class="degree-label">
+          <span>Grado Universitario</span>
+        </div>
+        <div class="degree-title">Licenciatura en Diseño Gráfico Digital</div>
+        <div class="degree-school">CETYS Universidad, Ensenada, B.C.</div>
+      </div>
+    </div>
+
+    <div class="tools-band">
+      <div class="container">
+        <h3 class="tools-heading reveal-title delay-1">Herramientas</h3>
+        <div class="tools-grid">
+          <div class="tool-badge has-svg"><img src="Logo1.svg" alt="Photoshop" /></div>
+          <div class="tool-badge has-svg"><img src="Logo2.svg" alt="Audition" /></div>
+          <div class="tool-badge has-svg"><img src="Logo3.svg" alt="Premiere Pro" /></div>
+          <div class="tool-badge has-svg"><img src="Logo4.svg" alt="After Effects" /></div>
+          <div class="tool-badge has-svg"><img src="Logo5.svg" alt="Illustrator" /></div>
+          <div class="tool-badge has-svg"><img src="Logo6.svg" alt="Adobe XD" /></div>
+          <div class="tool-badge has-svg"><img src="Logo7.svg" alt="Herramienta II" /></div>
+          <div class="tool-badge has-svg"><img src="Logo8.svg" alt="IA" /></div>
+          <div class="tool-badge has-svg"><img src="Logo9.svg" alt="Claude" /></div>
+          <div class="tool-badge has-svg"><img src="Logo10.svg" alt="Gemini" /></div>
+          <div class="tool-badge has-svg"><img src="Logo11.svg" alt="Audio / Suno" /></div>
+          <div class="tool-badge has-svg"><img src="Logo12.svg" alt="Blender 3D" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <h3 class="courses-heading reveal-title delay-1">Cursos y Especializaciones</h3>
+      <div class="courses-grid">
+        <div class="course-cell">
+          <div class="course-num">01</div>
+          <div>
+            <div class="course-title">Producción y Edición de Audio</div>
+            <div class="course-mentor">Con Guillermo Tapia, Ingeniero en Audio</div>
+          </div>
+        </div>
+        <div class="course-cell">
+          <div class="course-num">02</div>
+          <div>
+            <div class="course-title">Master Lab IA</div>
+            <div class="course-mentor">Con Jorge Ruva, CEO &amp; diseñador gráfico</div>
+          </div>
+        </div>
+        <div class="course-cell">
+          <div class="course-num">03</div>
+          <div>
+            <div class="course-title">Diplomado Básico y Avanzado de Doblaje</div>
+            <div class="course-mentor">En estudio Histrionem por actores y directores de doblaje</div>
+          </div>
+        </div>
+        <div class="course-cell">
+          <div class="course-num">04</div>
+          <div>
+            <div class="course-title">Talleres 1 &amp; 2 de Producción y Dirección de Cine</div>
+            <div class="course-mentor">Con Emiliano Castro, director de cine</div>
+          </div>
+        </div>
+        <div class="course-cell">
+          <div class="course-num">05</div>
+          <div>
+            <div class="course-title">Taller de Fotografía</div>
+            <div class="course-mentor">Con Daniel Meza, fotógrafo</div>
+          </div>
+        </div>
+        <div class="course-cell">
+          <div class="course-num">06</div>
+          <div>
+            <div class="course-title">Scrum Master Training</div>
+            <div class="course-mentor">Por agilityIRL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       7. CONTACTO & FOOTER
+       =================================================================== -->
+  <div id="contacto" class="contact-wrapper">
+    <section class="contact-card">
+      <div class="contact-title-row">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="rgba(108,157,156,0.3)" stroke="#1F434B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+        <h2 class="contact-title reveal-title">Contacto</h2>
+      </div>
+      <p class="contact-sub">Colaboremos juntos y creemos contenido con sentido!</p>
+      <p class="contact-label">Escríbeme directamente a mi correo</p>
+      <a href="mailto:saymarani.romero@gmail.com" class="contact-email">saymarani.romero@gmail.com</a>
+      <a
+        href="https://mail.google.com/mail/?view=cm&fs=1&to=saymarani.romero@gmail.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-coral"
+      >Enviar correo</a>
+    </section>
+
+    <footer class="footer-bar">
+      <div class="footer-brand">✦ SAYMA</div>
+      <button type="button" class="scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Volver arriba">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- ===================================================================
+       JAVASCRIPT: PARALLAX + ACORDEONES
+       =================================================================== -->
+  <script>
+    // Efecto Parallax suave al hacer scroll
+    const parallaxEls = document.querySelectorAll('[data-parallax]');
+    let ticking = false;
+
+    function updateParallax() {
+      const scrollY = window.scrollY;
+      parallaxEls.forEach((el) => {
+        const speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+        const rect = el.parentElement.getBoundingClientRect();
+        const offset = (window.innerHeight - rect.top) * speed * 0.28;
+        if (el.classList.contains('parallax-outline')) {
+          el.style.transform = `translate3d(-50%, ${offset}px, 0)`;
+        } else {
+          el.style.transform = `translate3d(0, ${scrollY * speed * 0.45}px, 0)`;
+        }
+      });
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateParallax();
+
+    // Acordeones de Experiencia
+    document.querySelectorAll('.exp-header').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.exp-card');
+        const isOpen = card.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    });
+
+    // Acordeones de Portafolio
+    document.querySelectorAll('.port-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.port-item');
+        const isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    });
+
+    // Loop secuencial para los 3 videos del contenedor UI/UX
+    const uiuxLoopContainer = document.getElementById('uiuxVideoLoop');
+    if (uiuxLoopContainer) {
+      const uiuxVideos = Array.from(uiuxLoopContainer.querySelectorAll('video'));
+      let currentIdx = 0;
+
+      const playCurrentVideo = (index) => {
+        uiuxVideos.forEach((vid, i) => {
+          if (i === index) {
+            vid.currentTime = 0;
+            vid.classList.add('active');
+            const p = vid.play();
+            if (p !== undefined) {
+              p.catch(() => {});
+            }
+          } else {
+            vid.classList.remove('active');
+            vid.pause();
+          }
+        });
+      };
+
+      uiuxVideos.forEach((vid, idx) => {
+        vid.addEventListener('ended', () => {
+          currentIdx = (idx + 1) % uiuxVideos.length;
+          playCurrentVideo(currentIdx);
+        });
+      });
+
+      playCurrentVideo(0);
+    }
+
+    // Revelado suave de títulos principales al hacer scroll (estilo editorial)
+    const revealTitles = document.querySelectorAll('.reveal-title');
+    if ('IntersectionObserver' in window) {
+      const titleObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.18,
+        rootMargin: '0px 0px -60px 0px'
+      });
+
+      revealTitles.forEach((el) => titleObserver.observe(el));
+    } else {
+      revealTitles.forEach((el) => el.classList.add('is-visible'));
+    }
+  </script>
+</body>
+</html>
