@@ -874,11 +874,13 @@
     .degree-box {
       max-width: 680px;
       margin: 24px auto 64px;
-      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      border: 1.5px solid var(--white);
       border-radius: 14px;
       padding: 28px 34px;
       text-align: left;
-      background: rgba(255, 255, 255, 0.06);
+      background-color: var(--teal-soft);
+      position: relative;
+      z-index: 2;
     }
 
     .degree-label {
@@ -1062,6 +1064,7 @@
     .contact-sub {
       font-style: italic;
       font-size: 1.2rem;
+	  font-weight: 600;
       color: #4D8887;
       max-width: 440px;
       margin: 0 auto 38px;
@@ -1081,6 +1084,13 @@
       color: #367E7D;
       margin-bottom: 24px;
     }
+	
+	 .contact-icon-svg {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      display: block;
+    }
 
     .footer-bar {
       background: var(--white);
@@ -1096,6 +1106,27 @@
       font-size: 1.35rem;
       color: var(--teal-dark);
       letter-spacing: 0.05em;
+    }
+	
+	    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-linkedin {
+      font-family: 'Noto Sans Condensed', sans-serif;
+	  font-style: italic;
+      font-weight: 300;
+      font-size: 1rem;
+      color: var(--teal-dark);
+      letter-spacing: 0.03em;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .footer-linkedin:hover {
+      color: var(--teal-soft);
+      opacity: 0.85;
     }
 
     .scroll-top-btn {
@@ -1661,11 +1692,15 @@
             <div class="port-content-inner">
               <div class="port-grid two-col-wide-left">
                 <div class="port-slot">
-                  <img
-                    src="Gemini_Generated_Gif (1).gif"
-                    alt="Animación UI/UX"
-                    loading="lazy"
-                  />
+                 <video
+                    src="ui_ux_dashboard.mp4"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="auto"
+                    aria-label="Animación UI/UX"
+                  ></video>
                 </div>
                 <div class="port-slot">
                   <div class="uiux-video-loop" id="uiuxVideoLoop" aria-label="Videos UI/UX en loop">
@@ -1712,7 +1747,7 @@
 
       <div class="degree-box">
         <div class="degree-label">
-          <span>Grado Universitario</span>
+          <span>GRADO UNIVERSITARIO</span>
         </div>
         <div class="degree-title">Licenciatura en Diseño Gráfico Digital</div>
         <div class="degree-school">CETYS Universidad, Ensenada, B.C.</div>
@@ -1794,10 +1829,7 @@
   <div id="contacto" class="contact-wrapper">
     <section class="contact-card">
       <div class="contact-title-row">
-        <svg width="46" height="46" viewBox="0 0 24 24" fill="rgba(108,157,156,0.3)" stroke="#1F434B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-          <polyline points="22,6 12,13 2,6"></polyline>
-        </svg>
+        <img src="Icon8.svg" alt="Ícono de contacto" class="contact-icon-svg" />
         <h2 class="contact-title reveal-title">Contacto</h2>
       </div>
       <p class="contact-sub">Colaboremos juntos y creemos contenido con sentido!</p>
@@ -1811,8 +1843,16 @@
       >Enviar correo</a>
     </section>
 
-    <footer class="footer-bar">
-      <div class="footer-brand">✦ SAYMA</div>
+   <footer class="footer-bar">
+      <div class="footer-left">
+        <div class="footer-brand">✦ SAYMA</div>
+        <a
+          href="https://www.linkedin.com/in/sayma-romero"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-linkedin"
+        >Linkedin</a>
+      </div>
       <button type="button" class="scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Volver arriba">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
       </button>
